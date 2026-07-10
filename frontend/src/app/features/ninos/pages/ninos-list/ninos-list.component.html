@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="page-header">
+    <h2>🧒 Niños</h2>
+    <span class="page-count" *ngIf="!cargando && !error">{{ ninos.length }} registrados</span>
+  </div>
+
+  <div class="state-box" *ngIf="cargando">
+    <span class="spinner"></span> Cargando niños...
+  </div>
+
+  <div class="error" *ngIf="error">⚠️ {{ error }}</div>
+
+  <div class="card" *ngIf="!cargando && !error">
+    <table *ngIf="ninos.length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Alergias</th>
+          <th>Grupo</th>
+          <th>Padre (ID)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let n of ninos">
+          <td>{{ n.nombre }}</td>
+          <td>{{ n.edad }} años</td>
+          <td>
+            <span class="badge" [class.badge-alerta]="n.alergias && n.alergias.toLowerCase() !== 'ninguna'"
+                                 [class.badge-neutral]="!n.alergias || n.alergias.toLowerCase() === 'ninguna'">
+              {{ n.alergias || 'Ninguna' }}
+            </span>
+          </td>
+          <td><span class="badge badge-grupo">{{ n.grupo }}</span></td>
+          <td>{{ n.padreId }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="ninos.length === 0">
+      <span class="empty-icon">🧒</span>
+      Todavía no hay niños registrados.
+    </div>
+  </div>
+</div>

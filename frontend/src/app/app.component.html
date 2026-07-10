@@ -1,0 +1,24 @@
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-icon">🧸</span>
+    <h1>Guardería <span>Pequeños Pasos</span></h1>
+  </div>
+  <nav>
+    <a routerLink="/padres" routerLinkActive="active">
+      <span class="nav-icon">👪</span> Padres
+    </a>
+    <a routerLink="/ninos" routerLinkActive="active">
+      <span class="nav-icon">🧒</span> Niños
+    </a>
+    <a routerLink="/cuidadores" routerLinkActive="active">
+      <span class="nav-icon">🧑‍🏫</span> Cuidadores
+    </a>
+    <a routerLink="/actividades" routerLinkActive="active">
+      <span class="nav-icon">🎨</span> Actividades
+    </a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

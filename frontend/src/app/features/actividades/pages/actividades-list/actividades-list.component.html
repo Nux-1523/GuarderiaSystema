@@ -1,0 +1,40 @@
+<div class="page">
+  <div class="page-header">
+    <h2>🎨 Actividades</h2>
+    <span class="page-count" *ngIf="!cargando && !error">{{ actividades.length }} registradas</span>
+  </div>
+
+  <div class="state-box" *ngIf="cargando">
+    <span class="spinner"></span> Cargando actividades...
+  </div>
+
+  <div class="error" *ngIf="error">⚠️ {{ error }}</div>
+
+  <div class="card" *ngIf="!cargando && !error">
+    <table *ngIf="actividades.length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Fecha</th>
+          <th>Grupo</th>
+          <th>Cuidador (ID)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of actividades">
+          <td>{{ a.nombre }}</td>
+          <td>{{ a.descripcion }}</td>
+          <td>{{ a.fecha | date: 'dd/MM/yyyy' }}</td>
+          <td><span class="badge badge-grupo">{{ a.grupo }}</span></td>
+          <td>{{ a.cuidadorId }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="actividades.length === 0">
+      <span class="empty-icon">🎨</span>
+      Todavía no hay actividades registradas.
+    </div>
+  </div>
+</div>

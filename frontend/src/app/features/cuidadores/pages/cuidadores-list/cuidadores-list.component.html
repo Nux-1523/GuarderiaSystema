@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="page-header">
+    <h2>🧑‍🏫 Cuidadores</h2>
+    <span class="page-count" *ngIf="!cargando && !error">{{ cuidadores.length }} registrados</span>
+  </div>
+
+  <div class="state-box" *ngIf="cargando">
+    <span class="spinner"></span> Cargando cuidadores...
+  </div>
+
+  <div class="error" *ngIf="error">⚠️ {{ error }}</div>
+
+  <div class="card" *ngIf="!cargando && !error">
+    <table *ngIf="cuidadores.length > 0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Turno</th>
+          <th>Teléfono</th>
+          <th>Especialidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of cuidadores">
+          <td>{{ c.nombre }}</td>
+          <td><span class="badge badge-turno">{{ c.turno }}</span></td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.especialidad }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="cuidadores.length === 0">
+      <span class="empty-icon">🧑‍🏫</span>
+      Todavía no hay cuidadores registrados.
+    </div>
+  </div>
+</div>

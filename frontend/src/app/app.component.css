@@ -1,0 +1,68 @@
+.app-header {
+  background: linear-gradient(135deg, #2A9D8F 0%, #21867A 100%);
+  color: white;
+  padding: 18px 32px 0;
+  box-shadow: 0 2px 8px rgba(33, 50, 58, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.brand-icon {
+  font-size: 26px;
+}
+
+.brand h1 {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.brand h1 span {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 10px 10px 0 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+nav a.active {
+  color: #21867A;
+  background: #F3F8F7;
+}
+
+.nav-icon {
+  font-size: 15px;
+}
+
+main {
+  padding: 28px 32px 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
